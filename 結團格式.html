@@ -336,7 +336,7 @@
     <label>劇本名稱（MOVIE TITLE）</label>
     <input type="text" id="scriptName" />
     <label>KP / Director</label>
-    <input type="text" id="kpName" placeholder="例：太陽" />
+    <input type="text" id="kpName" />
   </div>
 
   <!-- 演員名單 -->
@@ -352,11 +352,11 @@
     <div class="row2">
       <div>
         <label>Crank in date（開始）</label>
-        <input type="text" id="crankIn" placeholder="例：2026/07/31" />
+        <input type="text" id="crankIn" />
       </div>
       <div>
         <label>Crank up date（結束）</label>
-        <input type="text" id="crankUp" placeholder="例：2026/07/31" />
+        <input type="text" id="crankUp" />
       </div>
     </div>
   </div>
@@ -374,7 +374,7 @@
     <div class="row2">
       <div>
         <label>結局類型</label>
-        <input type="text" id="endingType" placeholder="例：Happy End"  />
+        <input type="text" id="endingType" />
       </div>
       <div>
         <label>結局符號</label>
@@ -382,7 +382,7 @@
       </div>
     </div>
     <label>結局名稱</label>
-    <input type="text" id="endingName" placeholder="例：將祝福獻給你" />
+    <input type="text" id="endingName" />
     <label>分隔符樣式（第一段用）</label>
     <input type="text" id="dividerStyle" value="──── ୨୧ ────" />
   </div>
@@ -451,7 +451,7 @@ function addWithRow(name = '') {
   const div = document.createElement('div');
   div.className = 'with-row';
   div.innerHTML = `
-    <input type="text" class="withName" value="${escapeAttr(name)}" placeholder="例：社築" oninput="render()" />
+    <input type="text" class="withName" value="${escapeAttr(name)}" oninput="render()" />
     <button class="removeBtn" onclick="removeRow(this)" title="刪除">✕</button>
   `;
   container.appendChild(div);
