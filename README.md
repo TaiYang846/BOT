@@ -4,8 +4,8 @@
 
 [抽選系統](https://taiyang846.github.io/BOT/%E6%8A%BD%E9%81%B8%E7%B3%BB%E7%B5%B1.html)
 
-[結局格式](https://taiyang846.github.io/BOT/結團格式編輯器.html)
+[結局格式](https://taiyang846.github.io/BOT/結團格式.html)
 
-[對話紀錄編輯器](https://taiyang846.github.io/BOT/對話紀錄編輯器.html)
+[DC對話紀錄編輯](https://taiyang846.github.io/BOT/對話紀錄編輯器.html)
 
 [CCFOLIA 技能成功率統計](https://taiyang846.github.io/BOT/CCFOLIA%20%E6%8A%80%E8%83%BD%E6%88%90%E5%8A%9F%E7%8E%87%E7%B5%B1%E8%A8%88.html)
