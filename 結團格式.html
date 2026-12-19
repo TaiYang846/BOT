@@ -334,7 +334,7 @@
   <div class="card">
     <h2>劇本資訊</h2>
     <label>劇本名稱（MOVIE TITLE）</label>
-    <input type="text" id="scriptName" placeholder="例：伽藍堂書店へようこそ" />
+    <input type="text" id="scriptName" />
     <label>KP / Director</label>
     <input type="text" id="kpName" placeholder="例：太陽" />
   </div>
@@ -451,7 +451,7 @@ function addWithRow(name = '') {
   const div = document.createElement('div');
   div.className = 'with-row';
   div.innerHTML = `
-    <input type="text" class="withName" value="${escapeAttr(name)}" placeholder="例：岸本 千里" oninput="render()" />
+    <input type="text" class="withName" value="${escapeAttr(name)}" placeholder="例：社築" oninput="render()" />
     <button class="removeBtn" onclick="removeRow(this)" title="刪除">✕</button>
   `;
   container.appendChild(div);
@@ -464,8 +464,8 @@ function addBonusRow(left = '', right = '') {
   const div = document.createElement('div');
   div.className = 'bonus-row';
   div.innerHTML = `
-    <input type="text" class="bonusLeft" value="${escapeAttr(left)}" placeholder="左欄（例：體驗伽藍堂書店）" oninput="render()" />
-    <input type="text" class="bonusRight" value="${escapeAttr(right)}" placeholder="右欄（例：克蘇魯神話+3）" oninput="render()" />
+    <input type="text" class="bonusLeft" value="${escapeAttr(left)}" placeholder="左欄（例：Happy END）" oninput="render()" />
+    <input type="text" class="bonusRight" value="${escapeAttr(right)}" placeholder="右欄（例：SAN+1D10）" oninput="render()" />
     <button class="removeBtn" onclick="removeRow(this)" title="刪除">✕</button>
   `;
   container.appendChild(div);
