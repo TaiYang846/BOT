@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="zh-Hant">
 <head>
@@ -61,6 +62,8 @@
   .dim { color: var(--muted); }
   .grp { display: inline-flex; gap: 6px; align-items: center; }
   .grp[hidden] { display: none; }
+  #drop small { color: var(--muted); }
+  #fileList { margin: 10px 0 0; }
   .rulenote { color: var(--muted); font-size: 12px; margin: -4px 0 12px; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
   .tg { position: relative; flex: none; width: 60px; height: 30px; padding: 0; border-radius: 15px;
@@ -96,8 +99,9 @@
     </button>
   </div>
 
-  <div id="drop"><b>點擊選擇檔案</b>，或把 HTML 紀錄拖到這裡</div>
-  <input type="file" id="file" accept=".html,.htm" hidden>
+  <div id="drop"><b>點擊選擇檔案</b>，或把 HTML 紀錄拖到這裡<br><small>可以一次選多個檔案（例如不同頻道），會合併計算</small></div>
+  <input type="file" id="file" accept=".html,.htm" multiple hidden>
+  <div id="fileList" class="rulenote" hidden></div>
   <div id="msg" hidden></div>
 
   <section id="result" hidden>
@@ -119,6 +123,8 @@
           <option value="label">依結果文字</option>
         </select>
       </label>
+      <button id="addMore" title="再加入其他頻道的檔案，和目前的合併計算">加入更多檔案</button>
+      <button id="clearAll" title="清除已載入的檔案，重新開始">清除重來</button>
       <button id="copy">複製成表格</button>
       <span id="imgTools" class="grp">
         <select id="fmt" aria-label="圖片格式">
@@ -145,7 +151,7 @@
     <textarea id="tsv" hidden readonly></textarea>
   </section>
 
-  <p class="note">檔案只在你的瀏覽器內處理，不會上傳到任何地方。</p>
+  <p class="note">檔案只在你的瀏覽器內處理，不會上傳到任何地方。目前支援 CoC 7 版的 d100 判定（CC&lt;=數值 技能名，含獎勵／懲罰骰）。</p>
 </main>
 
 <script>
@@ -556,26 +562,55 @@ async function saveImage() {
 
 function showMsg(t) { $("msg").textContent = t; $("msg").hidden = !t; }
 
-function loadFile(file) {
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    entries = parse(reader.result);
-    if (!entries.length) {
-      $("result").hidden = true;
-      showMsg("找不到技能判定。請確認這是 CCFOLIA 匯出的 HTML，且有使用 CC<=數值 這類 d100 指令。");
-      return;
+let loaded = [];   // { name, size, entries, fmt }
+let appendMode = false;
+
+function readText(file) {
+  return new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = () => res(r.result);
+    r.onerror = () => rej(new Error("讀取 " + file.name + " 失敗"));
+    r.readAsText(file, "utf-8");
+  });
+}
+
+function refreshLoaded() {
+  entries = loaded.flatMap((f) => f.entries);
+  if (!entries.length) {
+    $("result").hidden = true;
+    $("fileList").hidden = true;
+    return;
+  }
+  const prev = $("char").value;
+  const names = [...new Set(entries.map((e) => e.name))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
+  const sel = $("char");
+  sel.replaceChildren(new Option("全部", ""), ...names.map((n) => new Option(n || "(無名)", n)));
+  if (names.includes(prev)) sel.value = prev;
+  $("result").hidden = false;
+  $("drop").innerHTML = "已載入 " + loaded.length + " 個檔案（點擊可重新選擇，或用下方「加入更多檔案」）";
+  const fl = $("fileList");
+  fl.textContent = "已合併：" + loaded.map((f) => f.name + "（" + f.entries.length + " 筆，" + (f.fmt || "—") + "）").join("、");
+  fl.hidden = false;
+  compute();
+}
+
+async function loadFiles(fileList, append) {
+  const files = [...fileList].filter((f) => /\.html?$/i.test(f.name));
+  if (!files.length) { if (fileList.length) showMsg("請選擇 CCFOLIA 匯出的 .html 檔案。"); return; }
+  if (!append) loaded = [];
+  const msgs = [];
+  try {
+    for (const f of files) {
+      if (loaded.some((x) => x.name === f.name && x.size === f.size)) { msgs.push("「" + f.name + "」已經載入過，略過以免重複計算。"); continue; }
+      const text = await readText(f);
+      const ents = parse(text);
+      if (!ents.length) { msgs.push("「" + f.name + "」找不到技能判定，略過。"); continue; }
+      loaded.push({ name: f.name, size: f.size, entries: ents, fmt: lastFormat });
     }
-    showMsg("");
-    const names = [...new Set(entries.map((e) => e.name))].sort((a, b) => a.localeCompare(b, "zh-Hant"));
-    const sel = $("char");
-    sel.replaceChildren(new Option("全部", ""), ...names.map((n) => new Option(n || "(無名)", n)));
-    $("result").hidden = false;
-    $("drop").textContent = "已載入：" + file.name + "（偵測到" + lastFormat + "，點擊可更換）";
-    compute();
-  };
-  reader.onerror = () => showMsg("讀取檔案失敗。");
-  reader.readAsText(file, "utf-8");
+  } catch (e) { msgs.push(e.message); }
+  showMsg(msgs.join(" "));
+  refreshLoaded();
+  if (!loaded.length) showMsg(msgs.join(" ") || "找不到技能判定。請確認這是 CCFOLIA 匯出的 HTML，且有使用 CC<=數值 這類 d100 指令。");
 }
 
 async function copyTable() {
@@ -594,11 +629,17 @@ async function copyTable() {
   }
 }
 
-$("drop").addEventListener("click", () => $("file").click());
-$("file").addEventListener("change", (e) => loadFile(e.target.files[0]));
+$("drop").addEventListener("click", () => { appendMode = false; $("file").click(); });
+$("file").addEventListener("change", (e) => {
+  loadFiles(e.target.files, appendMode);
+  appendMode = false;
+  e.target.value = "";            // 允許再次選擇同一個檔案
+});
+$("addMore").addEventListener("click", () => { appendMode = true; $("file").click(); });
+$("clearAll").addEventListener("click", () => { loaded = []; entries = []; showMsg(""); refreshLoaded(); $("drop").innerHTML = "<b>點擊選擇檔案</b>，或把 HTML 紀錄拖到這裡<br><small>可以一次選多個檔案（例如不同頻道），會合併計算</small>"; });
 ["dragenter", "dragover"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
 ["dragleave", "drop"].forEach((ev) => $("drop").addEventListener(ev, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
-$("drop").addEventListener("drop", (e) => loadFile(e.dataTransfer.files[0]));
+$("drop").addEventListener("drop", (e) => loadFiles(e.dataTransfer.files, false));
 ["char", "merge", "min", "rule"].forEach((id) => $(id).addEventListener("change", compute));
 $("copy").addEventListener("click", copyTable);
 $("saveImg").addEventListener("click", saveImage);
@@ -611,3 +652,5 @@ document.querySelectorAll("th").forEach((th) => th.addEventListener("click", () 
 </script>
 </body>
 </html>
+
+</body></html>
