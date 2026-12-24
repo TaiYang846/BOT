@@ -11,7 +11,13 @@ body.light{--bg:#eef0f3;--panel:#ffffff;--line:#d9dce2;--tx:#1f2329;--mute:#6b72
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
-#mbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#mbar{flex-wrap:nowrap;overflow:hidden}
+body.mob #mbar{overflow-x:auto;scrollbar-width:none}
+#mbar.nohead h1{display:none}
+#btnMore{display:none}
+#morePop{display:none;position:fixed;top:52px;left:12px;z-index:80;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);flex-direction:column;gap:8px;min-width:170px}
+#morePop.open{display:flex}
+#morePop button,#morePop select{width:100%;text-align:left}
 #mbar>*{flex-shrink:0}
 #mbar #status{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar h1{font-size:15px;margin:0 8px 0 0;font-weight:700;letter-spacing:.02em}
@@ -144,6 +150,7 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
       <option value="5" selected>換日 05:00</option><option value="6">換日 06:00</option><option value="8">換日 08:00</option>
     </select>
   </div>
+  <button id="btnMore" title="更多功能" aria-label="更多功能">⋯</button><div id="morePop"></div>
   <div class="sep"></div>
   <div class="sep"></div>
   <div class="grp">
@@ -1674,7 +1681,38 @@ function doExport(){
 
 /* ---------- UI ---------- */
 function setStatus(s){ $('#status').textContent = s; }
+// 工具列放不下時：先藏標題，再把次要功能依序收進「⋯」選單（不出現捲軸、也不換行）
+const OV_IDS = ['cutoff', 'btnSort', 'btnAddDiv', 'btnAddMsg', 'btnAdd'];
+const ovHolders = {};
+function ovRestore(){
+  OV_IDS.forEach(id => {
+    const el = $('#' + id), ph = ovHolders[id];
+    if (el && ph && el.parentNode !== ph.parentNode) ph.parentNode.insertBefore(el, ph.nextSibling);
+  });
+}
+function fitBar(){
+  const bar = $('#mbar'); if (!bar) return;
+  if (!ovHolders.__init){
+    OV_IDS.forEach(id => { const el = $('#' + id); const ph = document.createComment(id); el.parentNode.insertBefore(ph, el); ovHolders[id] = ph; });
+    ovHolders.__init = true;
+  }
+  ovRestore(); bar.classList.remove('nohead');
+  const more = $('#btnMore'), pop = $('#morePop');
+  more.style.display = 'none';
+  if (document.body.classList.contains('mob')){ pop.classList.remove('open'); return; }
+  const over = () => bar.scrollWidth > bar.clientWidth + 1;
+  if (over()) bar.classList.add('nohead');
+  let n = 0;
+  while (over() && n < OV_IDS.length){
+    more.style.display = 'inline-block';
+    pop.insertBefore($('#' + OV_IDS[n]), pop.firstChild); n++;
+  }
+  if (!n) pop.classList.remove('open');
+}
+let fitQ = 0;
+function queueFit(){ cancelAnimationFrame(fitQ); fitQ = requestAnimationFrame(fitBar); }
 function refreshUI(){
+  queueFit();
   $('#btnUndo').disabled = !undoStack.length;
   $('#btnExport').disabled = !idoc;
   $('#btnAdd').disabled = !idoc; $('#btnSort').disabled = !idoc; $('#btnAddMsg').disabled = !idoc; $('#btnAddDiv').disabled = !idoc;
@@ -1708,6 +1746,17 @@ $('#btnHelp').onclick = e => { e.stopPropagation(); $('#helpPop').classList.togg
 $('#btnHelp').addEventListener('mouseenter', () => { if (matchMedia && matchMedia('(hover:hover)').matches) $('#helpPop').classList.add('open'); });
 $('#btnHelp').closest('.helpw').addEventListener('mouseleave', () => $('#helpPop').classList.remove('open'));
 document.addEventListener('click', e => { if (!e.target.closest('.helpw')) $('#helpPop').classList.remove('open'); });
+$('#btnMore').onclick = e => {
+  e.stopPropagation();
+  const pop = $('#morePop'), r = $('#btnMore').getBoundingClientRect();
+  pop.style.left = Math.max(8, Math.min(r.left, innerWidth - 200)) + 'px'; pop.style.top = (r.bottom + 6) + 'px';
+  pop.classList.toggle('open');
+};
+document.addEventListener('click', e => { if (!e.target.closest('#morePop') && !e.target.closest('#btnMore')) $('#morePop').classList.remove('open'); });
+$('#morePop').addEventListener('click', e => { if (e.target.closest('button')) $('#morePop').classList.remove('open'); });
+window.addEventListener('resize', queueFit);
+if (window.ResizeObserver) new ResizeObserver(queueFit).observe($('#mbar'));
+queueFit();
 $('#btnTheme').onclick = () => setTheme(theme === 'light' ? 'dark' : 'light');
 $('#empty .box').onclick = () => $('#fileAny').click();
 $('#fileAny').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) startImport(f, idoc ? null : 'replace'); };
