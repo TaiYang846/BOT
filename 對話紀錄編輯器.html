@@ -11,6 +11,9 @@ body.light{--bg:#eef0f3;--panel:#ffffff;--line:#d9dce2;--tx:#1f2329;--mute:#6b72
 html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px/1.4 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#mbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#mbar>*{flex-shrink:0}
+#mbar #status{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar h1{font-size:15px;margin:0 8px 0 0;font-weight:700;letter-spacing:.02em}
 .sep{width:1px;height:22px;background:var(--line)}
 .grp{display:flex;gap:4px;align-items:center}
@@ -118,18 +121,20 @@ body.mob.m-act .fbar{display:none}
 body.mob .stage{margin-bottom:calc(52px + env(safe-area-inset-bottom,0px))}
 body.mob #tocPanel.open{position:fixed;left:0;right:0;bottom:calc(var(--kb,0px) + 52px);width:auto;max-height:55vh;z-index:25;border-left:0;border-top:1px solid var(--line)}
 body.mob #empty .box{padding:28px 22px}
+.selbar{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:25;align-items:center;gap:8px;padding:6px 10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
 .helpw{position:relative}
-#helpPop{display:none;position:absolute;top:calc(100% + 8px);right:0;z-index:80;width:min(360px,92vw);background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;line-height:1.7;white-space:normal;text-align:left}
+#helpPop{display:none;position:fixed;top:52px;right:12px;z-index:80;width:min(360px,92vw);background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:12px 16px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:13px;line-height:1.7;white-space:normal;text-align:left}
 #helpPop.open{display:block}
 #helpPop h4{margin:0 0 4px;font-size:13px}
 #helpPop ul{margin:0;padding-left:18px}
 </style>
 </head>
 <body>
-<div class="bar">
+<div class="bar" id="mbar">
   <h1>對話紀錄編輯器</h1>
   <div class="grp">
-    <button id="btnOpen" title="選擇要編輯的 HTML 檔案（可多選，會合併成一份）">📂 上傳檔案</button>
+    <button id="btnOpen" title="選擇要編輯的 HTML 檔案（可多選，會合併成一份）">上傳檔案</button>
     <button id="btnAdd" disabled title="把其他 HTML 加進目前這份">＋加入檔案</button>
     <button id="btnAddMsg" disabled title="在目前選到的那則後面新增一則對話（沒選就加在最後）">＋新增對話</button>
     <button id="btnAddDiv" disabled title="新增一條可以打字的分隔線，例如「case1 - 『悟君』」">＋文字分隔線</button>
@@ -138,10 +143,6 @@ body.mob #empty .box{padding:28px 22px}
       <option value="0">換日 00:00</option><option value="3">換日 03:00</option><option value="4">換日 04:00</option>
       <option value="5" selected>換日 05:00</option><option value="6">換日 06:00</option><option value="8">換日 08:00</option>
     </select>
-  </div>
-  <div class="grp" id="selInfo" style="display:none">
-    <span style="color:var(--link);font-size:13px">已選 <b id="selN">0</b> 則（可一起拖曳）</span>
-    <button id="selClear">取消選取</button><button id="selDel">刪除所選</button>
   </div>
   <div class="sep"></div>
   <div class="sep"></div>
@@ -165,7 +166,7 @@ body.mob #empty .box{padding:28px 22px}
       <li>點文字直接修改，Enter 換行</li>
       <li>Ctrl+S 匯出</li>
     </ul></div></span>
-  <button id="btnTheme" title="切換整個編輯器（含已載入的團錄）的黑白底">☀ 日間模式</button>
+  <button id="btnTheme" title="切換黑白底（整個編輯器和已載入的團錄）" aria-label="切換日夜模式">☀</button>
   <button id="btnExport" class="pri" disabled>匯出 HTML</button>
   <input type="file" id="file" accept=".html,.htm,text/html" multiple hidden>
   <input type="file" id="fileAny" accept=".html,.htm,text/html" multiple hidden>
@@ -223,6 +224,10 @@ body.mob #empty .box{padding:28px 22px}
 </div>
 </div>
 <div class="stage">
+ <div class="selbar" id="selInfo" style="display:none">
+    <span style="color:var(--link);font-size:13px">已選 <b id="selN">0</b> 則（可一起拖曳）</span>
+    <button id="selClear">取消選取</button><button id="selDel">刪除所選</button>
+  </div>
  <div class="view">
   <div id="empty">
     <div class="box">
@@ -1495,7 +1500,7 @@ function setTheme(t){
   syncThemeButtons(); refreshUI();
 }
 function syncThemeButtons(){
-  $('#btnTheme').textContent = theme === 'light' ? '🌙 夜間模式' : '☀ 日間模式';
+  $('#btnTheme').textContent = theme === 'light' ? '🌙' : '☀';
 }
 function setMode(edit){
   if (!idoc) return;
