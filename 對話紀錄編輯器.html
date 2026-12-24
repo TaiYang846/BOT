@@ -129,7 +129,7 @@ body.mob #empty .box{padding:28px 22px}
 <div class="bar">
   <h1>對話紀錄編輯器</h1>
   <div class="grp">
-    <button id="btnOpen" title="可一次選多個檔案，會合併成一份">開啟檔案</button>
+    <button id="btnOpen" title="選擇要編輯的 HTML 檔案（可多選，會合併成一份）">📂 上傳檔案</button>
     <button id="btnAdd" disabled title="把其他 HTML 加進目前這份">＋加入檔案</button>
     <button id="btnAddMsg" disabled title="在目前選到的那則後面新增一則對話（沒選就加在最後）">＋新增對話</button>
     <button id="btnAddDiv" disabled title="新增一條可以打字的分隔線，例如「case1 - 『悟君』」">＋文字分隔線</button>
@@ -165,7 +165,6 @@ body.mob #empty .box{padding:28px 22px}
       <li>點文字直接修改，Enter 換行</li>
       <li>Ctrl+S 匯出</li>
     </ul></div></span>
-  <button id="btnUpload" title="選擇要編輯的 HTML 檔案（可多選）">📂 上傳檔案</button>
   <button id="btnTheme" title="切換整個編輯器（含已載入的團錄）的黑白底">☀ 日間模式</button>
   <button id="btnExport" class="pri" disabled>匯出 HTML</button>
   <input type="file" id="file" accept=".html,.htm,text/html" multiple hidden>
@@ -1680,7 +1679,7 @@ function refreshUI(){
   }
 }
 
-$('#btnOpen').onclick = () => $('#file').click();
+$('#btnOpen').onclick = () => $('#fileAny').click();
 $('#file').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) startImport(f, 'replace'); };
 $('#btnAdd').onclick = () => $('#fileAdd').click();
 $('#fileAdd').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) startImport(f, 'add'); };
@@ -1705,7 +1704,6 @@ $('#btnHelp').addEventListener('mouseenter', () => { if (matchMedia && matchMedi
 $('#btnHelp').closest('.helpw').addEventListener('mouseleave', () => $('#helpPop').classList.remove('open'));
 document.addEventListener('click', e => { if (!e.target.closest('.helpw')) $('#helpPop').classList.remove('open'); });
 $('#btnTheme').onclick = () => setTheme(theme === 'light' ? 'dark' : 'light');
-$('#btnUpload').onclick = () => $('#fileAny').click();
 $('#empty .box').onclick = () => $('#fileAny').click();
 $('#fileAny').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) startImport(f, idoc ? null : 'replace'); };
 if (userTheme) document.body.classList.toggle('light', userTheme === 'light');
