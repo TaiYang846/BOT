@@ -102,8 +102,14 @@ button.pri:hover:not(:disabled){background:var(--acc2)}
 .fbar{padding:6px 14px;background:var(--bar2)}
 .flabel{color:var(--mute);font-size:12px}
 .fbar{gap:6px}
-.fbar .fb-pin{margin-left:auto;min-width:36px;height:30px;padding:0 8px;font-size:15px;background:var(--btn);border:1px solid var(--line);filter:grayscale(1);opacity:.6}
-.fbar .fb-pin.on{filter:none;opacity:1;background:var(--acc);border-color:var(--acc)}
+svg.ic{width:16px;height:16px;flex-shrink:0;vertical-align:-3px}
+button svg.ic{margin-right:5px}
+button svg.ic:only-child{margin-right:0}
+.fbar button svg.ic{width:18px;height:18px;margin-right:0}
+.fbar button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.fbar button.pri:hover:not(:disabled){background:var(--acc2)}
+.fbar .fb-pin{margin-left:auto;min-width:36px;height:30px;padding:0 8px;background:var(--btn);border:1px solid var(--line);opacity:.7}
+.fbar .fb-pin.on{opacity:1;color:#fff;background:var(--acc);border-color:var(--acc)}
 #fwrap{position:relative;z-index:30}
 body:not(.mob) #fwrap.auto{height:8px}
 body:not(.mob) #fwrap.auto>#fbar{position:absolute;left:0;right:0;top:0;border-bottom:1px solid var(--line);clip-path:inset(0 0 calc(100% - 8px) 0);transition:clip-path .15s ease;box-shadow:0 6px 16px rgba(0,0,0,.25)}
@@ -160,30 +166,30 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
 <div class="bar" id="mbar">
   <h1>對話紀錄編輯器</h1>
   <div class="grp">
-    <button id="btnAdd" disabled title="把其他 HTML 加進目前這份">＋加入檔案</button>
-    <button id="btnAddMsg" disabled title="在目前選到的那則後面新增一則對話（沒選就加在最後）">＋新增對話</button>
-    <button id="btnAddDiv" disabled title="新增一條可以打字的分隔線，例如「case1 - 『悟君』」">＋文字分隔線</button>
-    <button id="btnSort" disabled title="依每則的時間重新排序，並重建日期分隔線">⭥︎ 依時間排序</button>
+    <button id="btnAdd" disabled title="把其他 HTML 加進目前這份"><i data-i="plus"></i>加入檔案</button>
+    <button id="btnAddMsg" disabled title="在目前選到的那則後面新增一則對話（沒選就加在最後）"><i data-i="plus"></i>新增對話</button>
+    <button id="btnAddDiv" disabled title="新增一條可以打字的分隔線，例如「case1 - 『悟君』」"><i data-i="plus"></i>文字分隔線</button>
+    <button id="btnSort" disabled title="依每則的時間重新排序，並重建日期分隔線"><i data-i="sort"></i>依時間排序</button>
     <select id="cutoff" title="日期分隔線幾點換日：凌晨的訊息會算在前一天底下（你的原檔就是這樣分的）">
       <option value="0">換日 00:00</option><option value="3">換日 03:00</option><option value="4">換日 04:00</option>
       <option value="5" selected>換日 05:00</option><option value="6">換日 06:00</option><option value="8">換日 08:00</option>
     </select>
   </div>
-  <button id="btnMore" title="更多功能" aria-label="更多功能">⋯</button><div id="morePop"></div>
+  <button id="btnMore" title="更多功能" aria-label="更多功能"><i data-i="more"></i></button><div id="morePop"></div>
   <div class="sep"></div>
   <div class="sep"></div>
   <div class="grp">
-    <button id="btnUndo" title="復原上一個移動／刪除／複製" disabled>↶ 復原</button>
-    <button id="btnSelMode" disabled title="顯示／隱藏訊息前面的勾選框，勾選後可一起拖曳或刪除">☑ 選取</button>
+    <button id="btnUndo" title="復原上一個移動／刪除／複製" disabled><i data-i="undo"></i>復原</button>
+    <button id="btnSelMode" disabled title="顯示／隱藏訊息前面的勾選框，勾選後可一起拖曳或刪除"><i data-i="check"></i>選取</button>
   </div>
   <div class="sep"></div>
   <div class="grp seg">
     <button id="mEdit" class="on">編輯</button><button id="mView">預覽</button>
   </div>
-  <div class="grp"><button id="btnChars" disabled title="一次編輯所有角色：名字、頭像、名字顏色，或合併角色">角色編輯</button><button id="btnToc">☰ 目錄 (0)</button></div>
+  <div class="grp"><button id="btnChars" disabled title="一次編輯所有角色：名字、頭像、名字顏色，或合併角色">角色編輯</button><button id="btnToc"><i data-i="list"></i>目錄 (0)</button></div>
   <div class="sp"></div>
   <span id="status">尚未載入檔案</span>
-  <span class="helpw"><button id="btnHelp" title="操作說明" aria-label="操作說明" style="font-weight:700;min-width:36px">?</button>
+  <span class="helpw"><button id="btnHelp" title="操作說明" aria-label="操作說明" style="font-weight:700;min-width:36px"><i data-i="help"></i></button>
     <div id="helpPop"><h4>操作說明</h4><ul>
       <li>拖曳左側 ⠿ 移動（手機可用底部「訊息操作」的 ▲▼）</li>
       <li>勾選訊息前面的框框可多選，一起拖曳；Shift 可連選</li>
@@ -193,8 +199,8 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
       <li>點文字直接修改，Enter 換行</li>
       <li>Ctrl+F 搜尋／取代　·　Ctrl+S 匯出</li>
     </ul></div></span>
-  <button id="btnSearch" disabled title="搜尋／取代文字（Ctrl+F）" aria-label="搜尋與取代">🔍</button>
-  <button id="btnTheme" title="切換黑白底（整個編輯器和已載入的團錄）" aria-label="切換日夜模式">☀</button>
+  <button id="btnSearch" disabled title="搜尋／取代文字（Ctrl+F）" aria-label="搜尋與取代"><i data-i="search"></i></button>
+  <button id="btnTheme" title="切換黑白底（整個編輯器和已載入的團錄）" aria-label="切換日夜模式"></button>
   <button id="btnExport" class="pri" disabled>匯出 HTML</button>
   <input type="file" id="file" accept=".html,.htm,text/html" multiple hidden>
   <input type="file" id="fileAny" accept=".html,.htm,text/html" multiple hidden>
@@ -202,53 +208,53 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
 </div>
 <div class="bar abar" id="abar">
   <button id="abBack" class="pri">‹ 格式</button>
-  <button data-a="up">▲ 上移</button><button data-a="down">▼ 下移</button>
-  <button data-a="pick">☑ 選取</button>
-  <button data-a="addm">＋對話</button><button data-a="addd">＋分隔線</button>
-  <button data-a="toc">☰ 目錄</button><button data-a="dup">⧉ 複製</button><button data-a="del">✕ 刪除</button>
+  <button data-a="up"><i data-i="arrowup"></i>上移</button><button data-a="down"><i data-i="arrowdown"></i>下移</button>
+  <button data-a="pick"><i data-i="check"></i>選取</button>
+  <button data-a="addm"><i data-i="plus"></i>對話</button><button data-a="addd"><i data-i="plus"></i>分隔線</button>
+  <button data-a="toc"><i data-i="list"></i>目錄</button><button data-a="dup"><i data-i="copy"></i>複製</button><button data-a="del"><i data-i="x"></i>刪除</button>
 </div>
 <div id="fwrap" class="auto">
 <div class="bar fbar" id="fbar">
   <button id="fbToAct" class="mob-only pri">訊息操作 ›</button>
   <span class="flabel">格式</span>
   <div class="grp">
-    <button id="btnB" data-tip="粗體 **文字**（Ctrl+B）" aria-label="粗體"><b>B</b></button>
-    <button id="btnI" data-tip="斜體 *文字*（Ctrl+I）" aria-label="斜體"><i>I</i></button>
-    <button data-f="u" data-tip="底線 __文字__" aria-label="底線 __文字__"><u>U</u></button>
-    <button data-f="s" data-tip="刪除線 ~~文字~~" aria-label="刪除線 ~~文字~~"><s>S</s></button>
-    <button data-f="spoiler" data-tip="劇透 ||文字||" aria-label="劇透 ||文字||"><span class="ic-mono">||</span></button>
+    <button id="btnB" data-tip="粗體 **文字**（Ctrl+B）" aria-label="粗體"><i data-i="bold"></i></button>
+    <button id="btnI" data-tip="斜體 *文字*（Ctrl+I）" aria-label="斜體"><i data-i="italic"></i></button>
+    <button data-f="u" data-tip="底線 __文字__" aria-label="底線 __文字__"><i data-i="underline"></i></button>
+    <button data-f="s" data-tip="刪除線 ~~文字~~" aria-label="刪除線 ~~文字~~"><i data-i="strike"></i></button>
+    <button data-f="spoiler" data-tip="劇透 ||文字||" aria-label="劇透 ||文字||"><i data-i="spoiler"></i></button>
   </div>
   <div class="sep"></div>
   <div class="grp">
-    <button data-f="h1" data-tip="大標題 #" aria-label="大標題 #">H1</button>
-    <button data-f="h2" data-tip="中標題 ##" aria-label="中標題 ##">H2</button>
-    <button data-f="h3" data-tip="小標題 ###" aria-label="小標題 ###">H3</button>
-    <button data-f="sub" data-tip="副標 -#（小字灰色）" aria-label="副標 -#（小字灰色）"><span class="ic-mono">-#</span></button>
+    <button data-f="h1" data-tip="大標題 #" aria-label="大標題 #"><i data-i="h1"></i></button>
+    <button data-f="h2" data-tip="中標題 ##" aria-label="中標題 ##"><i data-i="h2"></i></button>
+    <button data-f="h3" data-tip="小標題 ###" aria-label="小標題 ###"><i data-i="h3"></i></button>
+    <button data-f="sub" data-tip="副標 -#（小字灰色）" aria-label="副標 -#（小字灰色）"><i data-i="sub"></i></button>
   </div>
   <div class="sep"></div>
   <div class="grp">
-    <button data-f="qt" data-tip="引用一行 >" aria-label="引用一行 >"><span class="ic-mono">&gt;</span></button>
-    <button data-f="qtb" data-tip="引用整段 >>>" aria-label="引用整段 >>>"><span class="ic-mono">&gt;&gt;&gt;</span></button>
+    <button data-f="qt" data-tip="引用一行 ><i data-i="quote"></i></button>
+    <button data-f="qtb" data-tip="引用整段 ><i data-i="quoteblock"></i></button>
   </div>
   <div class="sep"></div>
   <div class="grp">
-    <button data-f="code" data-tip="行內程式碼 `" aria-label="行內程式碼 `"><span class="ic-mono">&lt;/&gt;</span></button>
-    <button data-f="pre" data-tip="程式碼區塊 ```" aria-label="程式碼區塊 ```"><span class="ic-mono">{ }</span></button>
+    <button data-f="code" data-tip="行內程式碼 `" aria-label="行內程式碼 `"><i data-i="code"></i></button>
+    <button data-f="pre" data-tip="程式碼區塊 ```" aria-label="程式碼區塊 ```"><i data-i="codeblock"></i></button>
   </div>
   <div class="sep"></div>
   <div class="grp">
-    <button data-f="ul" data-tip="項目清單 -" aria-label="項目清單 -">•</button>
-    <button data-f="ol" data-tip="編號清單 1." aria-label="編號清單 1.">1.</button>
+    <button data-f="ul" data-tip="項目清單 -" aria-label="項目清單 -"><i data-i="ul"></i></button>
+    <button data-f="ol" data-tip="編號清單 1." aria-label="編號清單 1."><i data-i="ol"></i></button>
   </div>
   <div class="sep"></div>
   <div class="grp">
-    <button data-f="link" data-tip="連結 [文字](網址)" aria-label="連結 [文字](網址)">🔗</button>
-    <button data-f="mention" data-tip="@提及" aria-label="@提及">@</button>
-    <button data-f="ch" data-tip="#頻道提及" aria-label="#頻道提及">#</button>
+    <button data-f="link" data-tip="連結 [文字](網址)" aria-label="連結 [文字](網址)"><i data-i="link"></i></button>
+    <button data-f="mention" data-tip="@提及" aria-label="@提及"><i data-i="at"></i></button>
+    <button data-f="ch" data-tip="#頻道提及" aria-label="#頻道提及"><i data-i="hash"></i></button>
   </div>
   <div class="sep"></div>
-  <div class="grp"><button data-f="clear" data-tip="清除格式" aria-label="清除格式">Tx</button></div>
-  <button id="fbPin" class="fb-pin" aria-label="固定格式列">📌</button>
+  <div class="grp"><button data-f="clear" data-tip="清除格式" aria-label="清除格式"><i data-i="clearfmt"></i></button></div>
+  <button id="fbPin" class="fb-pin" aria-label="固定格式列"><i data-i="pin"></i></button>
 </div>
 </div>
 <div class="stage">
@@ -269,7 +275,7 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
  </div>
  <aside id="tocPanel">
   <header>
-    <h3><span>目錄編輯</span><button id="tocClose" style="padding:2px 8px">✕</button></h3>
+    <h3><span>目錄編輯</span><button id="tocClose" style="padding:2px 8px"><i data-i="x"></i></button></h3>
     <div class="mini">
       <button id="tocDates">加入所有日期分隔線</button>
       <button id="tocClear">清空目錄</button>
@@ -282,7 +288,7 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
 <input type="file" id="avFile" accept="image/*" hidden>
 
 <div id="findPanel">
-  <div class="fr"><input id="fQ" placeholder="搜尋內容…" autocomplete="off"><span id="fCount">0 / 0</span><button id="fPrev" title="上一個（Shift+Enter）">▲</button><button id="fNext" title="下一個（Enter）">▼</button><button id="fClose" title="關閉（Esc）">✕</button></div>
+  <div class="fr"><input id="fQ" placeholder="搜尋內容…" autocomplete="off"><span id="fCount">0 / 0</span><button id="fPrev" title="上一個（Shift+Enter）"><i data-i="chevup"></i></button><button id="fNext" title="下一個（Enter）"><i data-i="chevdown"></i></button><button id="fClose" title="關閉（Esc）">✕</button></div>
   <div class="fr"><input id="fR" placeholder="取代為…" autocomplete="off"><button id="fRep">取代</button><button id="fAll">全部取代</button></div>
   <label class="chk" style="font-size:12px;color:var(--mute)"><input type="checkbox" id="fCase"> 區分大小寫</label>
 </div>
@@ -354,6 +360,49 @@ body.mob .selbar{top:8px;max-width:96vw;overflow-x:auto}
 </div></div>
 
 <script>
+/* ---------- 圖示：全部用同一套線條圖示 ---------- */
+const ICONS = {
+  bold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>',
+  italic: '<path d="M19 4h-9M14 20H5M15 4 9 20"/>',
+  underline: '<path d="M7 4v7a5 5 0 0 0 10 0V4M5 21h14"/>',
+  strike: '<path d="M16 7c-.5-1.7-2.2-3-4-3-2.2 0-4 1.2-4 3 0 3.8 8 2.2 8 6.2 0 1.8-1.8 3-4 3-1.8 0-3.5-1-4-2.7"/><path d="M4 12h16"/>',
+  spoiler: '<path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/>',
+  h1: '<path d="M4 12h8M4 18V6M12 18V6M17 12l3-2v8"/>',
+  h2: '<path d="M4 12h8M4 18V6M12 18V6M21 18h-4c0-4 4-3 4-6 0-1.5-2-2.5-4-1"/>',
+  h3: '<path d="M4 12h8M4 18V6M12 18V6M17.5 10.5c1.7-1 3.5 0 3.5 1.5a2 2 0 0 1-2 2M17 17.5c2 1.5 4 .3 4-1.5a2 2 0 0 0-2-2"/>',
+  sub: '<path d="M3 18 8 6l5 12M5 14h6M16 15h5"/>',
+  quote: '<path d="M5 4v16M10 12h10"/>',
+  quoteblock: '<path d="M5 4v16M10 7h10M10 12h10M10 17h7"/>',
+  code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4"/>',
+  codeblock: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 10-2 2 2 2M14 10l2 2-2 2"/>',
+  ul: '<path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4.5" cy="6" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.3" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.3" fill="currentColor" stroke="none"/>',
+  ol: '<path d="M10 6h11M10 12h11M10 18h11M4 5l1.5-1v5M4 14.5c.5-1 2.5-1 2.5.5 0 1-2.5 2-2.5 3h2.7"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>',
+  at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/>',
+  hash: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+  clearfmt: '<path d="M4 7V4h16v3M5 20h6M13 4 8 20M15 15l5 5M20 15l-5 5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  sort: '<path d="M8 4v16M4 8l4-4 4 4M16 20V4M12 16l4 4 4-4"/>',
+  undo: '<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
+  more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  check: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+  list: '<path d="M4 6h16M4 12h16M4 18h10"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1.1.9-1.1 1.7"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  pin: '<path d="M12 17v5"/><path d="M5 17h14v-1.8a2 2 0 0 0-1.1-1.8l-1.8-.9A2 2 0 0 1 15 10.8V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.8a2 2 0 0 1-1.1 1.8l-1.8.9A2 2 0 0 0 5 15.2z"/>',
+  x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  star: '<path d="m12 3 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8L6.7 19.6l1-6L3.3 9.4l6-.9z"/>',
+  chevup: '<path d="m6 15 6-6 6 6"/>',
+  chevdown: '<path d="m6 9 6 6 6-6"/>',
+  arrowup: '<path d="M12 19V5M5 12l7-7 7 7"/>',
+  arrowdown: '<path d="M12 5v14M19 12l-7 7-7-7"/>'
+};
+const icon = (n, px = 16) => `<svg class="ic" viewBox="0 0 24 24" width="${px}" height="${px}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ''}</svg>`;
+document.querySelectorAll('i[data-i]').forEach(e => { e.outerHTML = icon(e.dataset.i); });
+
 const $ = s => document.querySelector(s);
 const frame = $('#frame');
 let exportName = '', exportNameFor = '';
@@ -375,6 +424,7 @@ ${TOPBAR_CSS(pos)}
 .vbar{${pos === 'topbar' ? '' : 'position:fixed;' + (pos === 'bottom' ? 'bottom:' + off + 'px' : 'top:14px') + ';right:16px;'}z-index:12}
 .vbar button{font:inherit;font-size:13px;cursor:pointer;background:#313338;color:#dbdee1;border:1px solid #3a3c43;border-radius:8px;padding:6px 12px}
 .vbar button:hover{background:#2e3035}
+.vbar button svg,#ch-btn svg{width:15px;height:15px;margin-right:6px;vertical-align:-3px}
 /*endvbar*/`;
 const chfabCss = pos => `/*chfab*/
 ${TOPBAR_CSS(pos)}#ch-fab{display:inline-block}
@@ -399,8 +449,8 @@ btn.addEventListener('click',function(){pop.hidden=!pop.hidden});
 document.getElementById('ch-x').addEventListener('click',function(){pop.hidden=true});
 document.addEventListener('click',function(e){if(!pop.hidden&&!pop.contains(e.target)&&e.target!==btn)pop.hidden=true});
 opts.forEach(function(o){o.addEventListener('change',update)});update();})();`;
-const VIEWER_JS = `(function(){var l=document.getElementById('theme-light'),b=document.getElementById('theme-btn');if(!l||!b)return;var K='chat-theme:'+document.title;
-function set(x){l.media=x?'all':'not all';b.textContent=x?'🌙 夜間模式':'☀ 日間模式';}
+const VIEWER_JS = `(function(){var S=${JSON.stringify(icon('sun', 15) + '日間模式')},M=${JSON.stringify(icon('moon', 15) + '夜間模式')},l=document.getElementById('theme-light'),b=document.getElementById('theme-btn');if(!l||!b)return;var K='chat-theme:'+document.title;
+function set(x){l.media=x?'all':'not all';b.innerHTML=x?M:S;}
 var v=null;try{v=localStorage.getItem(K)}catch(e){}
 set(v?v==='light':l.media==='all');
 b.onclick=function(){var x=l.media!=='all';set(x);try{localStorage.setItem(K,x?'light':'dark')}catch(e){}};})();`;
@@ -410,7 +460,7 @@ ${TOPBAR_CSS(pos)}html{scroll-behavior:smooth}
 .toc{${pos === 'topbar' ? 'position:relative;' : 'position:fixed;' + (pos === 'bottom' ? 'bottom:' + off + 'px' : 'top:64px') + ';right:16px;'}z-index:11;font-size:13px;text-align:right}
 .toc summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;background:#313338;color:#dbdee1;border:1px solid #3a3c43;border-radius:8px;padding:6px 12px;font-weight:500;user-select:none}
 .toc summary::-webkit-details-marker{display:none}
-.toc summary::before{content:"☰";font-size:12px;opacity:.75}
+.toc summary::before{content:"";display:inline-block;width:14px;height:14px;background:currentColor;opacity:.75;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/contain no-repeat}
 .toc summary:hover,.toc[open] summary{background:#2e3035}
 .toc ul{${pos === 'topbar' ? 'position:absolute;right:0;top:calc(100% + 8px);margin:0;max-height:70vh;' : pos === 'bottom' ? 'position:absolute;right:0;bottom:calc(100% + 8px);max-height:60vh;' : 'margin-top:8px;max-height:70vh;'}background:#2b2d31;border:1px solid #3a3c43;border-radius:12px;padding:6px;list-style:none;overflow:auto;min-width:240px;max-width:min(340px,86vw);text-align:left;box-shadow:0 12px 32px rgba(0,0,0,.4)}
 .toc ul.m-num{list-style:decimal;padding-left:34px}
@@ -477,6 +527,7 @@ ${W}>*:hover>.ed-handle{opacity:1;background:rgba(128,132,142,.18)}
 .ed-handle:active{cursor:grabbing}
 .ed-tools{position:absolute;right:8px;top:-8px;display:none;gap:2px;background:#1e1f22;border:1px solid #3a3c43;border-radius:6px;padding:2px;z-index:6}
 ${W}>*:hover>.ed-tools{display:flex}
+.ed-tools svg{vertical-align:-2px;margin-right:4px}
 .ed-tools span{color:#dbdee1;padding:5px 8px;border-radius:4px;cursor:pointer;white-space:nowrap}
 .ed-tools span:hover{background:#3a3c43}
 .ed-tools span.ed-del:hover{background:#d83c3e;color:#fff}
@@ -851,7 +902,7 @@ function addTools(unit){
   const t = idoc.createElement('div');
   t.className = 'ed-tools'; t.setAttribute('contenteditable', 'false');
   const on = unit.hasAttribute('data-toc');
-  t.innerHTML = `<span class="ed-addm" title="在這則後面新增一則對話">＋對話</span><span class="ed-addd" title="在這則後面新增文字分隔線">＋分隔線</span><span class="ed-toc${on ? ' on' : ''}">${on ? '★ 移出目錄' : '☰ 目錄'}</span><span class="ed-dup">⧉ 複製</span><span class="ed-del">✕ 刪除</span>`;
+  t.innerHTML = `<span class="ed-addm" title="在這則後面新增一則對話">${icon('plus', 14)}對話</span><span class="ed-addd" title="在這則後面新增文字分隔線">${icon('plus', 14)}分隔線</span><span class="ed-toc${on ? ' on' : ''}">${on ? icon('star', 14) + '移出目錄' : icon('list', 14) + '目錄'}</span><span class="ed-dup">${icon('copy', 14)}複製</span><span class="ed-del">${icon('x', 14)}刪除</span>`;
   const cb = idoc.createElement('input');
   cb.type = 'checkbox'; cb.className = 'ed-chk'; cb.title = '勾選後可一起拖曳、移動、刪除（Shift 可連選）';
   cb.checked = unit.classList.contains('ed-sel'); cb.setAttribute('contenteditable', 'false');
@@ -1388,7 +1439,7 @@ function defaultTitle(u){
 function setChapter(u, title, focus){
   if (title === null){ u.removeAttribute('data-toc'); u.removeAttribute('data-toc-lv'); } else u.setAttribute('data-toc', title);
   const sp = u.querySelector(':scope > .ed-tools > .ed-toc');
-  if (sp){ const on = title !== null; sp.classList.toggle('on', on); sp.textContent = on ? '★ 移出目錄' : '☰ 目錄'; }
+  if (sp){ const on = title !== null; sp.classList.toggle('on', on); sp.innerHTML = on ? icon('star', 14) + '移出目錄' : icon('list', 14) + '目錄'; }
   dirty = true;
   if (title !== null && focus) $('#tocPanel').classList.add('open');
   renderToc(focus ? u : null); refreshUI();
@@ -1400,7 +1451,7 @@ function jumpTo(u){
 }
 function renderToc(focusUnit){
   const chs = chapters();
-  $('#btnToc').textContent = `☰ 目錄 (${chs.length})`;
+  $('#btnToc').innerHTML = icon('list') + `目錄 (${chs.length})`;
   const list = $('#tocList'); list.innerHTML = '';
   if (!chs.length){
     list.innerHTML = '<div class="tempty">還沒有章節。<br>滑鼠移到任一則訊息或日期分隔線，按「☰ 目錄」就會加進來；或按上方「加入所有日期分隔線」。<br>目錄的順序跟對話順序一致，要調整順序就拖曳對應的訊息。章節前的 ◀ ▶ 可以調整縮排層級。</div>';
@@ -1562,7 +1613,7 @@ function setTheme(t){
   syncThemeButtons(); refreshUI();
 }
 function syncThemeButtons(){
-  $('#btnTheme').textContent = theme === 'light' ? '🌙' : '☀';
+  $('#btnTheme').innerHTML = icon(theme === 'light' ? 'moon' : 'sun');
 }
 function setMode(edit){
   if (!idoc) return;
@@ -1715,7 +1766,7 @@ function doExport(){
   if (exOpts.viewer){
     const vb = idoc.createElement('div'); vb.className = 'vbar';
     const b = idoc.createElement('button'); b.id = 'theme-btn'; b.type = 'button';
-    b.textContent = exOpts.theme === 'light' ? '🌙 夜間模式' : '☀ 日間模式';
+    b.innerHTML = exOpts.theme === 'light' ? icon('moon', 15) + '夜間模式' : icon('sun', 15) + '日間模式';
     vb.appendChild(b);
     if (F.pos === 'topbar') vbarEl = vb; else root.querySelector('body').prepend(vb);
   }
